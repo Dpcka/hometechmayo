@@ -91,7 +91,7 @@
     <link rel="stylesheet" href="/css/reviews.css" />
   </head>
 
-  <body class="reviews-page">
+  <body class="reviews-page public-reviews-page">
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header>
@@ -134,171 +134,11 @@
       </div>
     </header>
 
-    <main id="main-content" class="reviews-main">
-      <section class="container reviews-heading">
-        <h1>Customer Reviews</h1>
-        <p>
-          Read what our customers say about Home Tech Solutions &amp; Services,
-          or share your own experience.
-        </p>
-        <a class="btn btn-primary" href="#leave-review">Leave a Review</a>
-      </section>
-      <section class="container" aria-labelledby="published-heading">
-        <h2 id="published-heading">Website Reviews</h2>
-        <p>
-          Reviews submitted directly to this website are moderated before
-          publication. They are not independently verified. Bark and Google
-          reviews are separate sources.
-        </p>
-        <p id="reviews-status" role="status">Loading reviews…</p>
-        <div id="website-reviews" class="website-reviews-grid"></div>
-        <button
-          id="reviews-more"
-          type="button"
-          class="btn btn-outline-dark"
-          hidden
-        >
-          Load more reviews
-        </button>
-      </section>
-      <section
-        id="leave-review"
-        class="container review-form-section"
-        aria-labelledby="leave-heading"
-      >
-        <h2 id="leave-heading">Leave a Review</h2>
-        <p>
-          Share your experience. Your review and photographs will remain private
-          until approved. Please avoid names of other people, addresses or other
-          private information.
-        </p>
-        <form id="review-form" class="review-form">
-          <label for="review-name"
-            >Customer name (required — displayed publicly)</label
-          ><input
-            id="review-name"
-            name="name"
-            maxlength="100"
-            autocomplete="name"
-            required
-          />
-          <fieldset class="review-rating">
-            <legend>Star rating (required)</legend>
-            <div class="rating-options">
-              <label
-                ><input type="radio" name="rating" value="1" required /><span
-                  aria-hidden="true"
-                  >★</span
-                ><span class="sr-only">1 star</span></label
-              ><label
-                ><input type="radio" name="rating" value="2" required /><span
-                  aria-hidden="true"
-                  >★</span
-                ><span class="sr-only">2 stars</span></label
-              ><label
-                ><input type="radio" name="rating" value="3" required /><span
-                  aria-hidden="true"
-                  >★</span
-                ><span class="sr-only">3 stars</span></label
-              ><label
-                ><input type="radio" name="rating" value="4" required /><span
-                  aria-hidden="true"
-                  >★</span
-                ><span class="sr-only">4 stars</span></label
-              ><label
-                ><input type="radio" name="rating" value="5" required /><span
-                  aria-hidden="true"
-                  >★</span
-                ><span class="sr-only">5 stars</span></label
-              >
-            </div>
-          </fieldset>
-          <label for="review-text">Your review (required)</label
-          ><textarea
-            id="review-text"
-            name="review"
-            minlength="20"
-            maxlength="2000"
-            rows="5"
-            aria-describedby="review-length"
-            required
-          ></textarea
-          ><small id="review-length">20–2,000 characters.</small>
-          <label for="review-email"
-            >Email (optional, private — for follow-up only)</label
-          ><input
-            id="review-email"
-            name="email"
-            type="email"
-            maxlength="254"
-            autocomplete="email"
-          />
-          <label for="review-category">Service category (optional)</label
-          ><select id="review-category" name="category">
-            <option value="">Choose a service</option>
-          </select>
-          <div id="review-photo-fields" hidden>
-            <label for="review-photos"
-              >Photographs of completed work (optional, up to 5)</label
-            ><input
-              id="review-photos"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              multiple
-              aria-describedby="review-photo-help"
-            /><small id="review-photo-help"
-              >JPEG, PNG or WebP. Maximum 10 MB and 40 megapixels per
-              photograph. Photographs are moderated before publication.</small
-            >
-            <ul id="review-photo-previews" class="review-photo-previews"></ul>
-            <label class="review-check"
-              ><input id="review-photo-consent" type="checkbox" />
-              <span
-                >I confirm that I own these photographs or have permission to
-                share them, and I agree to their publication if approved.</span
-              ></label
-            >
-          </div>
-          <label class="review-check"
-            ><input name="consent" type="checkbox" required /><span
-              >I agree to my name, rating and review being displayed publicly on
-              this website if approved.</span
-            ></label
-          >
-          <p class="review-notice">
-            See our
-            <a href="/privacy#website-reviews-privacy">review privacy notice</a>
-            for moderation, photograph storage, retention and removal requests.
-            To correct or remove a review, email
-            <a href="mailto:info@hometechmayo.ie">info@hometechmayo.ie</a>.
-          </p>
-          <div class="review-honeypot" aria-hidden="true">
-            <label
-              >Leave this blank<input
-                name="website"
-                tabindex="-1"
-                autocomplete="off"
-            /></label>
-          </div>
-          <div id="review-turnstile"></div>
-          <p id="review-form-status" role="status" aria-live="polite"></p>
-          <button
-            id="review-submit"
-            type="submit"
-            class="btn btn-primary"
-            disabled
-          >
-            Submit Review
-          </button>
-        </form>
-        <div id="review-success" class="review-success" tabindex="-1" hidden>
-          <h3>Thank you for your review</h3>
-          <p>
-            We've received your review. It will be moderated before publication.
-          </p>
-        </div>
-      </section>
-    </main>
+    <main id="main-content" class="reviews-main"><section class="container reviews-heading"><h1>Customer Reviews</h1><p>Read customer experiences from Google, our website and Bark. Ratings belong to their original source and are not combined. Website reviews are moderated before publication and are not independently verified.</p><a class="btn btn-primary" href="/leave-review">Leave a Review</a></section><section class="container" aria-label="Published customer reviews"><div id="review-filters" class="review-filters" aria-label="Filter reviews"><button type="button" data-source="All" aria-pressed="true">All Reviews</button><button type="button" data-source="Google" aria-pressed="false">Google Reviews</button><button type="button" data-source="Website" aria-pressed="false">Website Reviews</button><button type="button" data-source="Bark" aria-pressed="false">Bark Reviews</button></div><p id="reviews-status" role="status"></p><div id="website-reviews" class="website-reviews-grid"><article class="website-review-card" id="review-google-austin" data-review-source="Google"><p class="website-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><h3>Austin</h3><p class="website-review-text">Exceptional service from start to finish. We needed a very large, heavy mirror installed in a particularly difficult and awkward location above our landing stairs. It was far from a straightforward job, but the team handled it with professionalism, care and attention to detail.
+
+They clearly knew what they were doing, took great care throughout the installation and ensured everything was securely fitted and perfectly positioned.
+
+Absolutely delighted with the finished result. Reliable, professional and excellent workmanship. Would highly recommend Home Tech Solutions &amp; Services to anyone looking for quality work!</p><small class="website-review-source">Google Review</small><a href="https://www.google.com/search?q=Home+Tech+Solutions+%26+Services+Mayo">View on Google</a></article><article class="website-review-card" id="review-google-michael" data-review-source="Google"><p class="website-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><h3>Michael van der Klei</h3><p class="website-review-text">Taras made mechanical ventilation in our shower. Great job done, reliable, swift and reasonably priced. Highly recommended.</p><small class="website-review-source">Google Review</small><a href="https://www.google.com/search?q=Home+Tech+Solutions+%26+Services+Mayo">View on Google</a></article><article class="website-review-card" id="review-google-ann" data-review-source="Google"><p class="website-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><h3>Ann Smyth</h3><p class="website-review-text">Excellent service! Several flat packs were assembled quickly and efficiently. Highly recommend Taras.</p><small class="website-review-source">Google Review</small><a href="https://www.google.com/search?q=Home+Tech+Solutions+%26+Services+Mayo">View on Google</a></article><article class="website-review-card" id="review-bark-finbar" data-review-source="Bark"><p class="website-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><h3>Finbar, Westport</h3><p class="website-review-text">Excellent service and very good workmanship for flat pack furniture assembly.</p><p class="website-review-category">Furniture Assembly</p><small class="website-review-source">Bark Review</small><a href="https://www.bark.com/en/ie/company/home-tech-solutions-amp-services/2MMmoA/">View on Bark</a></article></div><button id="reviews-more" type="button" class="btn btn-outline-dark" hidden>Load more reviews</button><p><a href="/privacy#website-reviews-privacy">Review privacy notice and removal requests</a></p></section></main>
 
     <footer class="footer">
       <div class="container footer-grid">
@@ -333,6 +173,7 @@
         <div>
           <h4>Quick Links</h4>
           <ul>
+            <li><a href="/reviews">Customer Reviews</a></li>
             <li><a href="/#home">Home</a></li>
             <li><a href="/services">Services</a></li>
             <li><a href="/#projects">Projects</a></li>

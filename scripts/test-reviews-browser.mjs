@@ -141,6 +141,24 @@ async function context(options = {}) {
   );
   return ctx;
 }
+async function settledCarousel(page) {
+  await page.waitForFunction(() => {
+    const track = document.querySelector('#home-reviews-track');
+    const previous = window.carouselTestPosition;
+    if (!previous || Math.abs(previous.left-track.scrollLeft)>.1 || previous.width!==track.clientWidth) {
+      window.carouselTestPosition={left:track.scrollLeft,width:track.clientWidth,since:performance.now()};
+      return false;
+    }
+    return performance.now()-previous.since>180;
+  });
+  await page.waitForFunction(() => {
+    const track=document.querySelector('#home-reviews-track'),bounds=track.getBoundingClientRect();
+    const step=track.children[0].getBoundingClientRect().width+20;
+    const card=track.children[Math.round(track.scrollLeft/step)].getBoundingClientRect();
+    return Math.abs(track.scrollLeft/step-Math.round(track.scrollLeft/step))<.01 &&
+      card.left>=bounds.left-1 && card.right<=bounds.right+1 && card.top>=bounds.top-1 && card.bottom<=bounds.bottom+1;
+  });
+}
 try {
   for (const width of [360, 390, 768, 1280]) {
     const ctx = await context({
@@ -150,8 +168,16 @@ try {
     });
     const page = await ctx.newPage();
     await page.goto(base + "/reviews");
-    await page.locator(".website-review-card").waitFor();
-    await page.locator("#review-submit:not([disabled])").waitFor();
+    await page.locator('[data-review-source="Website"]').first().waitFor();
+    assert.equal(await page.locator("#review-form").count(), 0);
+    const columns = await page.locator('#website-reviews').evaluate(list => new Set([...list.children].filter(card=>!card.hidden).map(card=>Math.round(card.getBoundingClientRect().left))).size);
+    assert.equal(columns, width >= 1024 ? 3 : width > 600 ? 2 : 1);
+    await page.waitForFunction(() => document.querySelector('#website-reviews').hasAttribute('data-masonry'));
+    const placement = await page.locator('#website-reviews').evaluate(list => [...list.children].filter(c=>!c.hidden).map(c=>({id:c.id,top:parseFloat(c.style.top),left:parseFloat(c.style.left),height:c.getBoundingClientRect().height})));
+    assert.ok(placement.every((card,i)=>i===0 || card.top>=placement[i-1].top));
+    for (let i=0;i<placement.length;i++) for(let j=i+1;j<placement.length;j++)
+      if (placement[i].left===placement[j].left) assert.ok(placement[j].top>=placement[i].top+placement[i].height+19);
+    assert.equal(placement[0].id,'review-'+sample.id);
     const reject = page.getByRole("button", {
       name: "Reject analytics",
       exact: true,
@@ -166,13 +192,6 @@ try {
     assert.equal(
       await page.locator('script[src*="googletagmanager.com"]').count(),
       0,
-    );
-    const firstRating = page.locator('input[name=rating][value="1"]');
-    await firstRating.focus();
-    await page.keyboard.press("ArrowRight");
-    assert.equal(
-      await page.locator('input[name=rating][value="2"]').isChecked(),
-      true,
     );
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.screenshot({
@@ -243,6 +262,22 @@ try {
         .evaluate((el) => el === document.activeElement),
       true,
     );
+    await page.route("**/api/reviews/images/**/480", route => route.fulfill({status:404,body:"Not found"}));
+    await page.reload();
+    await page.waitForFunction(() => document.querySelectorAll('[data-review-source="Website"]').length && !document.querySelector('.review-thumbnails'));
+    await page.unroute("**/api/reviews/images/**/480");
+    await page.goto(base + "/leave-review");
+    await page.locator("#review-submit:not([disabled])").waitFor();
+    assert.equal(await page.locator(".website-review-card").count(), 0);
+    assert.equal(await page.locator('input[name=rating]:checked').count(), 0);
+    assert.equal(await page.locator("#review-photo-consent-field").isVisible(), false);
+    await page.screenshot({path: resolve(output, `leave-review-${width}.png`), fullPage:true});
+    assert.equal(await page.locator("#review-form").evaluate(form => form.checkValidity()), false);
+    const firstRating = page.locator('input[name=rating][value="1"]');
+    await firstRating.focus();
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await page.locator('input[name=rating][value="2"]').isChecked(), true);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     if (width === 390) {
       await page.locator("#review-name").fill("Browser Test Only");
       await page.locator('input[name=rating][value="4"]').check();
@@ -251,14 +286,16 @@ try {
         .fill(
           "A local browser test review that must never be published to production.",
         );
-      await page
-        .locator("#review-photos")
-        .setInputFiles([
-          { name: "test.png", mimeType: "image/png", buffer: await png() },
-        ]);
+      const chooserPromise = page.waitForEvent("filechooser");
+      await page.locator(".add-review-photos").click();
+      const chooser = await chooserPromise;
+      await chooser.setFiles([{name:"test.png",mimeType:"image/png",buffer:await png()}]);
       assert.equal(await page.locator("#review-photo-previews li").count(), 1);
+      assert.equal(await page.locator("#review-photo-consent-field").isVisible(), true);
+      assert.equal(await page.locator("#review-photo-consent").getAttribute("required"), "");
       await page.locator("#review-photo-previews button").click();
       assert.equal(await page.locator("#review-photo-previews li").count(), 0);
+      assert.equal(await page.locator("#review-photo-consent-field").isVisible(), false);
       await page
         .locator("#review-photos")
         .setInputFiles([
@@ -268,6 +305,7 @@ try {
       await page.locator("input[name=consent]").check();
       await page.locator("#review-submit").click();
       await page.locator("#review-success:not([hidden])").waitFor();
+      assert.equal(await page.locator('#review-success a').getAttribute('href'), '/reviews');
       assert.equal(await page.locator("#review-turnstile").textContent(), "");
       assert.equal(await page.locator("#review-form").isVisible(), false);
       await page.evaluate(() =>
@@ -279,10 +317,10 @@ try {
       });
     }
     await page.goto(base + "/");
-    await page.locator("#website-customer-reviews:not([hidden])").waitFor();
+    await page.locator("#home-reviews-track").waitFor();
     assert.equal(
       await page
-        .locator("#website-customer-reviews .website-review-card")
+        .locator('#home-reviews-track [data-review-source="Website"]')
         .count(),
       1,
     );
@@ -292,6 +330,106 @@ try {
       ),
       "homepage overflow " + width,
     );
+    const homeReject = page.getByRole("button", {name:"Reject analytics", exact:true});
+    if (await homeReject.isVisible()) await homeReject.click();
+    await page.locator("#reviews").scrollIntoViewIfNeeded();
+    const carouselLayout = await page.locator('#home-reviews-track').evaluate(track => {
+      const cards = [...track.children];
+      return {visible:Math.round((track.clientWidth + 20)/(cards[0].getBoundingClientRect().width + 20)),
+        heights:cards.slice(0,Math.round((track.clientWidth + 20)/(cards[0].getBoundingClientRect().width + 20))).map(card=>card.getBoundingClientRect().height)};
+    });
+    assert.equal(carouselLayout.visible, width >= 1024 ? 3 : width > 600 ? 2 : 1);
+    assert.ok(Math.max(...carouselLayout.heights)-Math.min(...carouselLayout.heights)<2);
+    await page.locator('[data-unified-next]').click();
+    await page.waitForFunction(() => document.querySelector('#home-reviews-track').scrollLeft > 20);
+    if(width===390) await settledCarousel(page);
+    await page.locator('[data-unified-prev]').click();
+    await page.waitForFunction(() => document.querySelector('#home-reviews-track').scrollLeft < 2);
+    await page.locator('[data-unified-indicators] button').last().click();
+    await page.waitForFunction(() => {const t=document.querySelector('#home-reviews-track');return Math.abs(t.scrollWidth-t.clientWidth-t.scrollLeft)<2;});
+    await page.locator('[data-unified-indicators] button').first().click();
+    await page.waitForFunction(() => document.querySelector('#home-reviews-track').scrollLeft < 2);
+    await page.locator('[data-unified-pause]').click();
+    assert.equal(await page.locator('[data-unified-pause]').getAttribute('aria-label'),'Play review slideshow');
+    await page.locator('[data-unified-pause]').click();
+    await page.locator('#home-reviews-track a').first().focus();
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(() => document.querySelector('#home-reviews-track').scrollLeft > 20);
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForFunction(() => document.querySelector('#home-reviews-track').scrollLeft < 2);
+    const controlRow = await page.locator('.reviews-controls').evaluate(row => {
+      const controls = [...row.querySelectorAll('[data-unified-prev], [data-unified-indicators] button:first-child, [data-unified-next], [data-unified-pause]')].map(node=>node.getBoundingClientRect());
+      return {centres:controls.map(r=>r.y+r.height/2),x:controls.map(r=>r.x),overflow:row.scrollWidth>row.clientWidth};
+    });
+    assert.ok(Math.max(...controlRow.centres)-Math.min(...controlRow.centres)<2);
+    assert.equal(controlRow.overflow,false);
+    assert.ok(controlRow.x.every((x,i,values)=>i===0 || x>values[i-1]));
+    assert.equal(await page.locator('#home-reviews-track a').first().evaluate(link=>link.matches(':focus-visible')),true);
+    assert.equal(await page.locator('.unified-review-carousel').evaluate(node=>getComputedStyle(node).outlineStyle),'none');
+    await page.locator('[data-unified-next]').click();
+    assert.equal(await page.locator('[data-unified-next]').evaluate(node=>node.matches(':focus-visible')),false);
+    await page.locator('[data-unified-prev]').click();
+    await page.waitForFunction(() => document.querySelector('#home-reviews-track').scrollLeft < 2);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.locator('[data-unified-pause]').waitFor({state:"hidden"});
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.evaluate(() => {const section = document.querySelector("#reviews"); window.scrollTo({top:section.offsetTop - 100,behavior:"instant"});});
+    if (width < 600) {
+      const touch = await ctx.newCDPSession(page);
+      const box = await page.locator('#home-reviews-track').boundingBox();
+      const x = Math.round(box.x + box.width * .8), y = Math.round(Math.max(120,box.y + box.height * .5));
+      await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+      for(let step=1;step<=8;step++) {
+        await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-step*24,y}]});
+        await page.waitForTimeout(20);
+      }
+      await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      await page.waitForFunction(() => document.querySelector('#home-reviews-track').scrollLeft>20);
+      await touch.detach();
+      await settledCarousel(page);
+      await page.locator('[data-unified-indicators] button').first().click();
+      await page.waitForFunction(() => document.querySelector('#home-reviews-track').scrollLeft<2);
+    }
+    if(width<600) {
+      await settledCarousel(page);
+      await page.waitForFunction(() => document.querySelector('#backToTop').hidden);
+      const actions=await page.locator('.unified-reviews .reviews-actions').evaluate(node=>[...node.querySelectorAll('a')].map(a=>({width:a.getBoundingClientRect().width,height:a.getBoundingClientRect().height})));
+      assert.ok(actions.every(a=>a.width>=44 && a.height>=44));
+    }
+    await page.mouse.move(0,0);
+    await page.screenshot({path: resolve(output, `home-reviews-${width}.png`), fullPage:false});
+    await page.goto(base + "/reviews#leave-review");
+    assert.equal(new URL(page.url()).pathname, "/reviews");
+    assert.equal(await page.locator("#review-form").count(), 0);
+    await page.locator('[data-source="Google"]').click();
+    assert.equal(await page.locator('[data-review-source="Google"]:visible').count(), 3);
+    assert.equal(await page.locator('[data-review-source="Website"]:visible').count(), 0);
+    await page.goto(base + "/reviews#review-" + sample.id);
+    await page.locator("#review-" + sample.id).waitFor();
+    assert.equal(await page.locator("#review-" + sample.id).isVisible(), true);
+    await page.route("**/api/reviews?*", route => route.fulfill({status:503,json:{error:"Unavailable"}}));
+    await page.goto(base + "/reviews");
+    await page.locator("#reviews-status").filter({hasText:"not available"}).waitFor();
+    assert.equal(await page.locator('[data-review-source="Google"]').count(), 3);
+    assert.equal(await page.locator('[data-review-source="Bark"]').count(), 1);
+    await ctx.close();
+  }
+  // The actual contact timer must not open over reviews; an already-open
+  // automatic popup closes when reviews enter the viewport. Manual links stay intact.
+  for(const startOnReviews of [true,false]) {
+    const ctx = await context({viewport:{width:390,height:900},reducedMotion:'reduce'});
+    const page = await ctx.newPage();
+    await page.clock.install();
+    await page.goto(base + (startOnReviews ? '/#reviews' : '/'));
+    await page.evaluate(onReviews => window.scrollTo({top:onReviews ? document.querySelector('#reviews').offsetTop-100 : 0,behavior:'instant'}),startOnReviews);
+    await page.clock.fastForward(5500);
+    assert.equal(await page.locator('#whatsappWidget').isVisible(),!startOnReviews);
+    if(!startOnReviews) {
+      await page.evaluate(() => window.scrollTo({top:document.querySelector('#reviews').offsetTop-100,behavior:'instant'}));
+      await page.clock.runFor(100);
+      assert.equal(await page.locator('#whatsappWidget').isVisible(),false);
+    }
+    assert.match(await page.locator('.whatsapp-float').getAttribute('href'),/^https:\/\/wa.me\/353833498496/);
     await ctx.close();
   }
   // Test absence of Access independently from the authenticated owner context.

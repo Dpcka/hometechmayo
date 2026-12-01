@@ -34,10 +34,13 @@ document.addEventListener("DOMContentLoaded", () => {
     ==========================================*/
 
     const backToTop = document.getElementById("backToTop");
+    const reviewActions = document.querySelector(".unified-reviews .reviews-actions");
 
     function toggleBackToTop() {
 
         if (!backToTop) return;
+        const actions = reviewActions?.getBoundingClientRect();
+        backToTop.hidden = Boolean(innerWidth <= 600 && actions && actions.bottom > 0 && actions.top < innerHeight);
 
         if (window.scrollY > 500) {
 
@@ -54,6 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
     toggleBackToTop();
 
     window.addEventListener("scroll", toggleBackToTop);
+    window.addEventListener("resize", toggleBackToTop);
 
     if (backToTop) {
 
@@ -214,7 +218,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeBtn = document.getElementById("closeWhatsapp");
 
     if (widget) {
-
+        let automaticOpen = false;
+        const reviewAreas = [...document.querySelectorAll(".unified-reviews, .public-reviews-page main")];
+        function reviewing() {
+            return Boolean(document.querySelector(".review-viewer[open]")) || reviewAreas.some(area => {
+                const rect = area.getBoundingClientRect();
+                return (rect.bottom > 0 && rect.top < innerHeight) || area.contains(document.activeElement);
+            });
+        }
+        function protectReviews() {
+            if (automaticOpen && reviewing()) {
+                widget.style.display = "none";
+                automaticOpen = false;
+            }
+        }
+        if (reviewAreas.length) {
+            const observer = new IntersectionObserver(protectReviews);
+            reviewAreas.forEach(area => observer.observe(area));
+            document.addEventListener("focusin", protectReviews);
+            window.addEventListener("scroll", protectReviews, {passive:true});
+        }
         const hidden = localStorage.getItem("whatsappClosed");
 
         if (hidden !== "true") {
@@ -223,6 +246,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             setTimeout(() => {
 
+                if (reviewing()) return;
+                automaticOpen = true;
                 widget.style.display = "block";
 
             }, 5000);

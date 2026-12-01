@@ -30,6 +30,7 @@ function ensureViewer() {
   image.draggable = false;
   stage.append(image);
   image.addEventListener("error", () => {
+    if (!location.pathname.startsWith("/admin/")) image.hidden = true;
     viewer.querySelector(".project-viewer-caption").textContent =
       "This photograph could not load. Try another photo or close the viewer.";
   });
@@ -91,6 +92,7 @@ function show(value) {
   index = (value + items.length) % items.length;
   const item = items[index],
     image = viewer.querySelector("img");
+  image.hidden = false;
   image.src = item.full || item.url;
   image.alt = item.caption || "Photograph of completed work";
   viewer.querySelector(".project-viewer-caption").textContent =
@@ -112,6 +114,7 @@ export function openGallery(images, at, trigger) {
 export function renderCard(review, { compact = false } = {}) {
   const card = element("article", "website-review-card");
   card.id = "review-" + review.id;
+  card.dataset.reviewSource = "Website";
   const stars = element(
     "p",
     "website-review-stars",
@@ -151,6 +154,7 @@ export function renderCard(review, { compact = false } = {}) {
       ),
     );
   if (review.images?.length) {
+    const availableImages = [...review.images];
     const gallery = element("div", "review-thumbnails");
     for (const [at, item] of review.images
       .slice(0, compact ? 1 : 10)
@@ -168,9 +172,15 @@ export function renderCard(review, { compact = false } = {}) {
       image.height = 120;
       image.loading = "lazy";
       image.decoding = "async";
+      if (!location.pathname.startsWith("/admin/")) image.addEventListener("error", () => {
+        const index = availableImages.indexOf(item);
+        if (index !== -1) availableImages.splice(index, 1);
+        button.remove();
+        if (!gallery.children.length) gallery.remove();
+      }, {once: true});
       button.append(image);
       button.addEventListener("click", () =>
-        openGallery(review.images, at, button),
+        openGallery(availableImages, availableImages.indexOf(item), button),
       );
       gallery.append(button);
     }

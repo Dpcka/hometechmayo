@@ -46,15 +46,17 @@ test('screenshot-confirmed Google feedback preserves the exact wording, five sta
   assert.match(html,/href="\/services\/handyman"/);assert.match(html,/href="\/quote\?category=handyman"/);
 });
 
-test('Google Reviews carousel includes Austin once, preserves its two existing reviews and links to the full text',()=>{
+test('unified reviews retain all three Google reviews exactly once and link to their full text',()=>{
   const section=read('index.html').match(/<section id="reviews"[\s\S]*?<\/section>/)[0];
-  assert.equal((section.match(/class="review-slide"/g)||[]).length,3);
-  assert.equal((section.match(/data-google-review="castlebar-mirror-austin"/g)||[]).length,1);
-  assert.ok(section.includes(p.testimonial.text.replaceAll('&','&amp;')));
+  assert.equal((section.match(/data-review-source="Google"/g)||[]).length,3);
+  assert.equal((section.match(/id="review-google-austin"/g)||[]).length,1);
   assert.match(section,/<h3>Austin<\/h3>/);assert.doesNotMatch(section,/Austin Lacey/);
   assert.match(section,/Michael van der Klei/);assert.match(section,/Ann Smyth/);
-  assert.ok(section.includes('href="'+p.detailUrl+'"'));
+  assert.match(section,/href="\/reviews#review-google-austin"/);
+  for(const paragraph of p.testimonial.fullText.split('\n\n'))
+    assert.ok(read('reviews.html').includes(paragraph.replaceAll('&','&amp;')));
 });
+
 test('responsive mirror exports have correct dimensions, no location metadata and a bounded size',async()=>{
   for(const image of p.images){
     for(const entry of image.srcset.split(', ')){
