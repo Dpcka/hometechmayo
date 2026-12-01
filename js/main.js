@@ -219,7 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (widget) {
         let automaticOpen = false;
-        const reviewAreas = [...document.querySelectorAll(".unified-reviews, .public-reviews-page main")];
+        const reviewAreas = [...document.querySelectorAll(".unified-reviews, .public-reviews-page main, .leave-review-page main")];
         function reviewing() {
             return Boolean(document.querySelector(".review-viewer[open]")) || reviewAreas.some(area => {
                 const rect = area.getBoundingClientRect();

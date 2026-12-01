@@ -432,6 +432,17 @@ try {
     assert.match(await page.locator('.whatsapp-float').getAttribute('href'),/^https:\/\/wa.me\/353833498496/);
     await ctx.close();
   }
+  {
+    const ctx = await context({viewport:{width:390,height:900},reducedMotion:'reduce'});
+    const page = await ctx.newPage();
+    await page.clock.install();
+    await page.goto(base + '/leave-review');
+    await page.locator('#review-submit:not([disabled])').waitFor();
+    await page.clock.fastForward(5500);
+    assert.equal(await page.locator('#whatsappWidget').isVisible(),false);
+    assert.equal(await page.locator('#review-form').isVisible(),true);
+    await ctx.close();
+  }
   // Test absence of Access independently from the authenticated owner context.
   const denied = await fetch(base + "/admin/reviews");
   assert.equal(denied.status, 403);
