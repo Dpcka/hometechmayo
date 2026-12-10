@@ -1,1 +1,21 @@
-{"version":1,"include":["/api/*","/admin/*"],"exclude":[]}
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/admin/*",
+    "/",
+    "/services",
+    "/pricing",
+    "/privacy",
+    "/reviews",
+    "/services/furniture-assembly",
+    "/services/handyman",
+    "/services/tv-mounting",
+    "/services/wifi-home-networking",
+    "/services/computer-laptop-repair",
+    "/projects/large-mirror-installation-staircase-castlebar",
+    "/quote",
+    "/leave-review"
+  ],
+  "exclude": []
+}
