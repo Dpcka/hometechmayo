@@ -17,8 +17,16 @@ function varyAccept(headers) {
   if(!values.some(v=>v==='*'||v.toLowerCase()==='accept'))values.push('Accept');
   headers.set('Vary',values.join(', '));
 }
-function variantHeaders(response) {
+function variantHeaders(response,homepage=false) {
   const headers=new Headers(response.headers);
+  if(homepage) {
+    // RFC 8288 / IANA relations: a real description of this business's services
+    // and an index of its public pages. Neither is an API catalogue (RFC 9727).
+    // Append instead of replacing existing canonical/preconnect/other links.
+    headers.append('Link',`<${origin}/services>; rel="describedby"; type="text/html"; title="Home Tech services"`);
+    headers.append('Link',`<${origin}/llms.txt>; rel="describedby"; type="text/plain"; title="Home Tech public content guide"`);
+    headers.append('Link',`<${origin}/sitemap.xml>; rel="index"; type="application/xml"; title="Public page index"`);
+  }
   varyAccept(headers);
   // Vary alone is not a custom Cloudflare cache key. Neither representation may
   // enter a shared cache, including before a review is hidden or withdrawn.
@@ -97,9 +105,9 @@ export async function handleMarkdown({request,env={},next}) {
     original=new Request(request,{headers});
   }
   const response=await next(original);
-  if(response.status===304 && !markdown)return new Response(null,{status:304,headers:variantHeaders(response)});
+  if(response.status===304 && !markdown)return new Response(null,{status:304,headers:variantHeaders(response,url.pathname==='/')});
   if(response.status!==200 || !/^text\/html(?:;|$)/i.test(response.headers.get('Content-Type')||''))return response;
-  const headers=variantHeaders(response);
+  const headers=variantHeaders(response,url.pathname==='/');
   if(!markdown)return new Response(request.method==='HEAD'?null:response.body,{status:response.status,statusText:response.statusText,headers});
   let document=page.markdown;
   if(page.liveReviews)document+=await publishedReviews(env);

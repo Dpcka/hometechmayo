@@ -1,0 +1,45 @@
+# Home Tech Solutions & Services
+
+> Handyman and home technology services including furniture assembly, TV wall mounting, ventilation, Wi-Fi and networking, smart home setup and general handyman work across County Mayo.
+
+Base URL: https://hometechmayo.ie/
+
+We serve County Mayo, including Castlebar, Ballina, Westport and Foxford. Tell us your town or Eircode so access and travel can be confirmed. Travel is charged once per visit, not once per service. Other areas require a custom travel quote.
+
+Services: Furniture Assembly, TV Wall Mounting, General Handyman, Outdoor Assembly & Installation, Computer & Laptop Repair, Wi-Fi & Home Networking, Smart Home Installation, Property Maintenance & Minor Repairs, Flooring Installation & Repairs, Kitchen Installation & Fitting, Shelving & Storage Solutions, Doors, Locks & Hardware, Bathroom Installation & Accessories, Ventilation & Extractor Fan Installation, Blinds, Curtains & Window Accessories, Furniture Modification & Custom Fitting, Wall Panels & Decorative Installation.
+
+Public content pages support HTTP content negotiation: request Accept: text/markdown for Markdown, or use the normal HTML page. Pricing and availability must be confirmed from the current pricing pages; an estimate is not a confirmed quotation or booking. Review sources and ratings remain separate.
+
+## Services
+
+- [All services](https://hometechmayo.ie/services): Full service overview and links to the approved catalogue.
+- [Furniture Assembly](https://hometechmayo.ie/services/furniture-assembly): Flat-pack furniture assembly in County Mayo: wardrobes, beds, desks and tables from IKEA, JYSK and Wayfair. View labour prices and request a quote.
+- [Handyman Services](https://hometechmayo.ie/services/handyman): Practical handyman help in County Mayo for shelving, curtain poles, fittings and minor repairs. Clear hourly and day rates, materials and travel explained.
+- [TV Mounting](https://hometechmayo.ie/services/tv-mounting): TV wall mounting across County Mayo. Check prices by TV size, bracket requirements and cable options, then request a quote for your wall and equipment.
+- [Wi-Fi & Home Networking](https://hometechmayo.ie/services/wifi-home-networking): Help with Wi-Fi, routers, mesh systems, connected devices and network printers in County Mayo. Clear setup prices and troubleshooting options.
+- [Computer & Laptop Repair](https://hometechmayo.ie/services/computer-laptop-repair): Computer and laptop troubleshooting, malware removal, servicing and SSD, HDD or RAM upgrades in County Mayo. Clear estimates, parts and backup advice.
+
+## Pricing and enquiries
+
+- [Current pricing](https://hometechmayo.ie/pricing): Authoritative current starting prices, labour, materials and travel information.
+- [Quote calculator and request](https://hometechmayo.ie/quote): Select services, quantities and options using the existing calculator; confirm the scope before booking.
+
+## Completed projects
+
+- [Portfolio](https://hometechmayo.ie/#projects): Authentic completed Home Tech work and photographs.
+- [Bathroom Ventilation Upgrade](https://hometechmayo.ie/#project-bathroom-ventilation): Complete installation of a rigid duct ventilation system with external vent and professional finishing.
+- [Furniture Assembly](https://hometechmayo.ie/#project-furniture-assembly): Professional flat-pack furniture assembly completed efficiently with great attention to detail.
+- [Wayfair Console Table Assembly](https://hometechmayo.ie/#project-wayfair-console-table): Assembly of a 160 cm wooden console table supplied by the customer, completed and positioned in their hallway.
+- [Complete Furniture Assembly – Two Residential Properties in Westport](https://hometechmayo.ie/#project-westport-furniture-assembly): Complete furniture assembly across two residential properties in Westport, Co. Mayo, prepared for long-term rental.
+- [Large Ornate Mirror Installation Above Staircase](https://hometechmayo.ie/projects/large-mirror-installation-staircase-castlebar): Installation of a large 190 × 140 cm ornate gold-framed mirror above a residential staircase in Castlebar, Co. Mayo.
+
+## Reviews and frequently asked questions
+
+- [Customer reviews](https://hometechmayo.ie/reviews): Published reviews with source attribution and approved photographs where available.
+- [Frequently asked questions](https://hometechmayo.ie/#faq): Answers about quotations, service areas, materials, furniture assembly and arranging work; service pages contain additional FAQs.
+
+## Contact and public information
+
+- [Contact Home Tech](https://hometechmayo.ie/#contact): Business email: info@hometechmayo.ie. Telephone: +353833498496.
+- [Privacy Notice](https://hometechmayo.ie/privacy): Public privacy, consent and review publication information.
+- [Sitemap](https://hometechmayo.ie/sitemap.xml): Canonical index of public website content.

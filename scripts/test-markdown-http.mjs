@@ -5,6 +5,19 @@ import {PUBLIC_PAGES} from '../server/markdown/public-pages.generated.mjs';
 const base=process.env.MARKDOWN_TEST_URL||'http://127.0.0.1:8792';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(base).hostname),'Local test server required');
 let checks=0;
+for(const method of ['GET','HEAD'])for(const accept of ['text/html','text/markdown']) {
+ const r=await fetch(base+'/',{method,headers:{Accept:accept}}),links=r.headers.get('Link');
+ assert.ok(links.includes('<https://hometechmayo.ie/services>; rel="describedby"; type="text/html"'));
+ assert.ok(links.includes('<https://hometechmayo.ie/sitemap.xml>; rel="index"; type="application/xml"'));
+ assert.ok(links.includes('<https://hometechmayo.ie/llms.txt>; rel="describedby"; type="text/plain"'));
+ assert.doesNotMatch(links,/api-catalog|service-desc|service-doc|\/api\/|\/admin\//);
+ if(method==='HEAD')assert.equal(await r.text(),'');else await r.body?.cancel();checks++;
+}
+for(const method of ['GET','HEAD']) {
+ const r=await fetch(base+'/llms.txt',{method,headers:{Accept:'text/markdown'}});
+ assert.equal(r.status,200);assert.equal(r.headers.get('Content-Type'),'text/plain; charset=utf-8');
+ assert.equal(await r.text(),method==='HEAD'?'':readFileSync(new URL('../llms.txt',import.meta.url),'utf8'));checks++;
+}
 for(const path of Object.keys(PUBLIC_PAGES)) {
  const file=path==='/'?'index.html':path.slice(1)+'.html';
  const expected=readFileSync(new URL('../'+file,import.meta.url),'utf8').replaceAll('\r\n','\n');
