@@ -9,6 +9,8 @@ export const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
 export const DEBUG_KEY = 'htss_ga_debug';
 export const COOKIE_PREFIX = 'htss';
 const PAGES = {
+  '/projects/sideboard-assembly-swinford': ['/projects/sideboard-assembly-swinford', 'Sideboard Assembly in Swinford'],
+  '/projects/sideboard-assembly-swinford.html': ['/projects/sideboard-assembly-swinford', 'Sideboard Assembly in Swinford'],
   '/projects/large-mirror-installation-staircase-castlebar': ['/projects/large-mirror-installation-staircase-castlebar', 'Large Mirror Installation in Castlebar'],
   '/projects/large-mirror-installation-staircase-castlebar.html': ['/projects/large-mirror-installation-staircase-castlebar', 'Large Mirror Installation in Castlebar'],
   '/': ['/', 'Home Tech Mayo'], '/index.html': ['/', 'Home Tech Mayo'],

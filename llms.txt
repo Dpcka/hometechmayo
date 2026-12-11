@@ -32,6 +32,7 @@ Public content pages support HTTP content negotiation: request Accept: text/mark
 - [Wayfair Console Table Assembly](https://hometechmayo.ie/#project-wayfair-console-table): Assembly of a 160 cm wooden console table supplied by the customer, completed and positioned in their hallway.
 - [Complete Furniture Assembly – Two Residential Properties in Westport](https://hometechmayo.ie/#project-westport-furniture-assembly): Complete furniture assembly across two residential properties in Westport, Co. Mayo, prepared for long-term rental.
 - [Large Ornate Mirror Installation Above Staircase](https://hometechmayo.ie/projects/large-mirror-installation-staircase-castlebar): Installation of a large 190 × 140 cm ornate gold-framed mirror above a residential staircase in Castlebar, Co. Mayo.
+- [Sideboard & Drawer Unit Assembly – Swinford, Co. Mayo](https://hometechmayo.ie/projects/sideboard-assembly-swinford): Assembly of a white sideboard with three drawers, two doors and a decorative wood-effect top in the Swinford area, Co. Mayo.
 
 ## Reviews and frequently asked questions
 

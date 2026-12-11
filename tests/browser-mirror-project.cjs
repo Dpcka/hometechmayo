@@ -41,7 +41,7 @@ const origin=process.env.PROJECT_TEST_URL||'http://127.0.0.1:8788';
       assert.equal(await page.locator('[href="/quote?category=handyman"]').count()>0,true);
       await page.goto(`${origin}/#project-${slug}`);
       const card=page.locator(`[data-project-id="${slug}"]`);await card.scrollIntoViewIfNeeded();
-      assert.equal(await page.locator('.project-card').count(),5);
+      assert.equal(await page.locator('.project-card').count(),6);
       assert.equal(await card.count(),1);assert.equal(await card.locator('time').innerText(),'21 November 2026');
       assert.match(await card.locator('.project-testimonial').innerText(),/Austin, Castlebar.*Google review/s);
       assert.equal(await card.locator('.project-photo img').first().evaluate(el=>getComputedStyle(el).objectFit),'contain');

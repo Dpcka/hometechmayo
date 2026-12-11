@@ -19,8 +19,8 @@ test('Markdown negotiation requires an explicit acceptable media type; normal br
   for(const value of ['text/markdown','text/html, text/markdown','TEXT/MARKDOWN; charset=utf-8','text/markdown;q=0.2','application/json, text/markdown; q=1'])assert.equal(acceptsMarkdown(value),true,value);
   for(const value of ['', '*/*','text/html,application/xhtml+xml,*/*;q=0.8','text/markdownx','text/markdown;q=0','text/markdown;q=0.000','text/markdown;q=bogus','text/markdown;q=2'])assert.equal(acceptsMarkdown(value),false,value);
 });
-test('all 13 public pages preserve browser HTML bytes and security headers while explicitly bypassing shared caches',async()=>{
-  assert.equal(Object.keys(PUBLIC_PAGES).length,13);
+test('all 14 public pages preserve browser HTML bytes and security headers while explicitly bypassing shared caches',async()=>{
+  assert.equal(Object.keys(PUBLIC_PAGES).length,14);
   for(const path of Object.keys(PUBLIC_PAGES)) {
     const f=fixture(path,'text/html,application/xhtml+xml,*/*;q=0.8');
     const response=await f.run();

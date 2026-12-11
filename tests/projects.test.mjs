@@ -5,8 +5,8 @@ import { execFileSync } from "node:child_process";
 import sharp from "sharp";
 import { PROJECTS } from "../js/project-data.mjs";
 test("project catalogue uses stable unique IDs, keeps the two existing projects and console photo order", () => {
-  assert.equal(PROJECTS.length, 5);
-  assert.equal(new Set(PROJECTS.map((p) => p.id)).size, 5);
+  assert.equal(PROJECTS.length, 6);
+  assert.equal(new Set(PROJECTS.map((p) => p.id)).size, 6);
   assert.deepEqual(
     PROJECTS.map((p) => p.title),
     [
@@ -15,6 +15,7 @@ test("project catalogue uses stable unique IDs, keeps the two existing projects 
       "Wayfair Console Table Assembly",
       "Complete Furniture Assembly – Two Residential Properties in Westport",
       "Large Ornate Mirror Installation Above Staircase",
+      "Sideboard & Drawer Unit Assembly – Swinford, Co. Mayo",
     ],
   );
   assert.deepEqual(
@@ -85,6 +86,7 @@ test("every project uses shared actions, valid service links, and only verified 
       "/pricing#pricing-furniture",
       "/pricing#pricing-furniture",
       "/quote?category=handyman",
+      "/pricing#pricing-furniture",
     ],
   );
   for (const project of PROJECTS) {
