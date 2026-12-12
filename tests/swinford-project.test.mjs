@@ -10,7 +10,7 @@ import {safePage} from '../js/analytics-policy.mjs';
 const read=f=>readFileSync(f,'utf8'),social='social-media/2026-12-11-swinford-sideboard/';
 test('Swinford is one dated furniture project with two finished views and one clearly labelled process photograph',()=>{
  assert.equal(PROJECTS.filter(v=>v.id===p.id).length,1);assert.equal(p.completionDate,'2026-12-11');assert.equal(p.images.length,3);assert.equal(p.relatedService,'/pricing#pricing-furniture');
- assert.equal(p.testimonial,undefined);assert.equal(p.customerName,undefined);assert.equal(p.price,undefined);
+ assert.equal(p.testimonial.author,"Mary Sheedy");assert.equal(p.testimonial.rating,5);assert.equal(p.customerName,undefined);assert.equal(p.price,undefined);
  const selection=JSON.parse(read(social+'image-selection.json'));assert.deepEqual(selection.order,[2,1,4]);assert.equal(selection.excluded.photo,3);
  assert.match(p.images[2].alt,/in progress/);assert.match(read(p.detailUrl.slice(1)+'.html'),/photograph taken during assembly/);
 });

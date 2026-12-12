@@ -17,7 +17,7 @@ export function renderTestimonial(testimonial, full = false) {
   const source = testimonial.url
     ? `<a href="${escape(testimonial.url)}" target="_blank" rel="noopener noreferrer">${escape(testimonial.source)} review</a>`
     : escape(testimonial.source);
-  return `<figure class="project-testimonial"><blockquote>${text.split("\n\n").map(p => `<p>${escape(p)}</p>`).join("")}</blockquote><figcaption>${rating}${escape(testimonial.author)}, ${escape(testimonial.location)} · ${source}</figcaption></figure>`;
+  return `<figure class="project-testimonial"><blockquote>${text.split("\n\n").map(p => `<p>${escape(p)}</p>`).join("")}</blockquote><figcaption>${rating}${escape(testimonial.author)}, ${escape(testimonial.location)} · ${source}${testimonial.date ? ` · <time datetime="${escape(testimonial.date)}">${escape(testimonial.dateLabel)}</time>` : ""}</figcaption></figure>`;
 }
 export function renderProjectCards() {
   return PROJECTS.map((project) => {

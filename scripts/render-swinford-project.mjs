@@ -1,4 +1,5 @@
 import {readFileSync,writeFileSync} from 'node:fs';
+import {renderTestimonial} from './render-projects.mjs';
 import {SWINFORD_PROJECT as project} from '../data/swinford-project.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8').replaceAll('\r\n','\n');
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -32,6 +33,7 @@ ${header}
 <div class="project-photo"><a class="project-photo-open" href="/${photo.full}" aria-label="View photos: ${escape(project.title)}"><img src="/${photo.src}" srcset="${photo.srcset.split(', ').map(v=>'/'+v).join(', ')}" sizes="(max-width: 650px) 92vw, 720px" alt="${escape(photo.alt)}" width="${photo.width}" height="${photo.height}" decoding="async" fetchpriority="high"></a></div>
 <div class="project-content"><h2>Project photographs</h2><p>Two views of the completed sideboard, followed by a photograph taken during assembly. Swipe or use the Left and Right arrow keys to browse. Open a photograph for the full-size viewer.</p></div></article>
 <section class="project-story"><h2>From cabinet frame to finished sideboard</h2><p>${escape(project.extendedDescription)}</p><p>The white finish and wood-effect top give the completed unit a contrasting appearance, with storage behind two doors and in three drawers.</p></section>
+<section class="project-story"><h2>Customer feedback</h2>${renderTestimonial(project.testimonial,true)}</section>
 <section class="project-story"><h2>Need help with furniture assembly?</h2><p>Send your furniture product link or photographs, the number of items and your location so we can discuss the work. Labour, any additional work and applicable travel are confirmed for your enquiry.</p><p><a href="/services/furniture-assembly">Explore furniture assembly services</a> · <a href="/pricing#pricing-furniture">View current assembly pricing</a> · <a href="/#contact">Contact Home Tech</a></p><div class="landing-actions"><a class="btn btn-primary" href="/quote?category=furniture">Request a Quote</a><a class="btn btn-secondary" href="https://wa.me/353833498496" target="_blank" rel="noopener noreferrer">WhatsApp us</a><a class="landing-call" href="tel:+353833498496">Call 083 349 8496</a></div><p><a href="/#projects">Back to completed projects</a></p></section>
 </main>
 ${footer}`;

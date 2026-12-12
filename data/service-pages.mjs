@@ -18,7 +18,7 @@ export const SERVICE_PAGES = [
   prices:[{id:'furniture-small'},{id:'furniture-desk'},{id:'furniture-drawers'},{id:'furniture-bed'},{id:'furniture-wardrobe'},{id:'furniture-complex'}],
   quotePreparation:'Send product links, quantities and your location. Mention whether you need assembly only or wall fixing and installation as well.',
   projects:[
-   {id:'sideboard-assembly-swinford',image:0,text:'One white sideboard with three drawers and two doors assembled in the Swinford area.'},
+   {id:'sideboard-assembly-swinford',image:0,showTestimonial:true,text:'One white sideboard with three drawers and two doors assembled in the Swinford area.'},
    {id:'westport-furniture-assembly',image:0,text:'Fourteen JYSK furniture items assembled and positioned across two residential properties in Westport for long-term rental. The work included wardrobes, dining tables and chairs, TV units and coffee tables, with additional adjustments to an existing wardrobe.'},
    {id:'wayfair-console-table',image:0,text:'A customer-supplied 160 cm wooden console table assembled, checked and positioned in a hallway in County Mayo.'}
   ],

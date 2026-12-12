@@ -46,9 +46,9 @@ test('screenshot-confirmed Google feedback preserves the exact wording, five sta
   assert.match(html,/href="\/services\/handyman"/);assert.match(html,/href="\/quote\?category=handyman"/);
 });
 
-test('unified reviews retain all three Google reviews exactly once and link to their full text',()=>{
+test('unified reviews retain all four Google reviews exactly once and link to their full text',()=>{
   const section=read('index.html').match(/<section id="reviews"[\s\S]*?<\/section>/)[0];
-  assert.equal((section.match(/data-review-source="Google"/g)||[]).length,3);
+  assert.equal((section.match(/data-review-source="Google"/g)||[]).length,4);
   assert.equal((section.match(/id="review-google-austin"/g)||[]).length,1);
   assert.match(section,/<h3>Austin<\/h3>/);assert.doesNotMatch(section,/Austin Lacey/);
   assert.match(section,/Michael van der Klei/);assert.match(section,/Ann Smyth/);
