@@ -19,7 +19,7 @@ export function priceRows(page){
 
  return rows;
 }
-function actions(page){return `<div class="landing-actions"><a class="btn btn-primary" href="${quote(page)}">Request a Quote</a><a class="btn btn-secondary" href="https://wa.me/353833498496" target="_blank" rel="noopener noreferrer">WhatsApp us</a><a class="landing-call" href="tel:+353833498496">Call 083 349 8496</a></div>`;}
+function actions(page){return `<div class="landing-actions"><a class="btn btn-primary" href="${quote(page)}">Request a Quote</a><a class="btn btn-secondary" href="https://wa.me/353833498496" target="_blank" rel="noopener noreferrer">${page.category==='furniture'?'Send a Product Link on WhatsApp':'WhatsApp us'}</a><a class="landing-call" href="tel:+353833498496">Call 083 349 8496</a></div>`;}
 function photo(projectId,index=0,eager=false){
  const project=PROJECTS.find(p=>p.id===projectId),image=project?.images[index];if(!image)throw Error('Unknown verified project image');
  const srcset=image.srcset.split(',').map(v=>'/'+v.trim()).join(', ');
@@ -52,7 +52,7 @@ export function renderServicePage(page,{publish=false}={}){
  .replace('  </head>',`    <meta name="robots" content="${publish?'index, follow':'noindex, follow'}" />\n    <link rel="stylesheet" href="/css/service-landing.css" />\n    <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>\n  </head>`);
  const rows=priceRows(page);
  const sections=page.sections.map(s=>`<section class="landing-section"><h2>${escape(s.title)}</h2><p>${escape(s.text)}</p>${s.items?`<ul class="landing-list">${s.items.map(i=>`<li>${escape(i)}</li>`).join('')}</ul>`:''}</section>`).join('\n');
- const projects=page.projects.length?`<section class="landing-projects" aria-labelledby="work-title"><h2 id="work-title">Completed work</h2><div class="landing-project-grid">${page.projects.map(ref=>{const project=PROJECTS.find(p=>p.id===ref.id);return `<article class="landing-project-card"><a href="/#project-${escape(project.id)}" aria-label="View ${escape(project.title)} and its photographs">${photo(ref.id,ref.image)}</a><div><h3>${escape(project.title)}</h3><p>${escape(ref.text)}</p><a href="/#project-${escape(project.id)}">View project and photographs →</a></div></article>`;}).join('')}</div></section>`:'';
+ const projects=page.projects.length?`<section class="landing-projects" aria-labelledby="work-title"><h2 id="work-title">Completed work</h2><div class="landing-project-grid">${page.projects.map(ref=>{const project=PROJECTS.find(p=>p.id===ref.id);return `<article class="landing-project-card"><a href="${escape(project.detailUrl||'/#project-'+project.id)}" aria-label="View ${escape(project.title)} and its photographs">${photo(ref.id,ref.image)}</a><div><h3>${escape(project.title)}</h3><p>${escape(ref.text)}</p><a href="${escape(project.detailUrl||'/#project-'+project.id)}">View project and photographs →</a></div></article>`;}).join('')}</div></section>`:'';
  const related=SERVICE_PAGES.filter(p=>p!==page).map(p=>`<a href="/services/${p.slug}">${escape(p.name)} →</a>`).join('');
  return rootAssets(`${head}  <body class="services-page service-landing" data-service-category="${page.category}">
     <a class="skip-link" href="#main-content">Skip to main content</a>

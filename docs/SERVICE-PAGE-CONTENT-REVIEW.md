@@ -8,13 +8,13 @@ Authoritative catalogue version: 2026-11-13.1. Prices are starting labour prices
 
 Proposed URL: https://hometechmayo.ie/services/furniture-assembly
 
-SEO title: Furniture Assembly in Mayo | Home Tech Solutions & Services
+SEO title: Flat-Pack Furniture Assembly in County Mayo | Home Tech
 
-Meta description: Flat-pack furniture assembly in County Mayo: wardrobes, beds, desks and tables from IKEA, JYSK and Wayfair. View labour prices and request a quote.
+Meta description: Get a quote for IKEA, JYSK or Wayfair furniture assembly in Mayo. Check labour prices for beds, wardrobes and drawers, then send your product link and town.
 
-# Furniture assembly in County Mayo
+# Flat-Pack Furniture Assembly in County Mayo
 
-From a single flat-pack desk to furniture for a whole property, we help turn boxed furniture into a usable room. Home Tech Solutions & Services assembles furniture from IKEA, JYSK, Wayfair and other flat-pack suppliers across County Mayo.
+Have a wardrobe, bed or chest of drawers ready to assemble? Send the product link or a photo, the number of items and your town. We’ll use those details to estimate the labour and confirm any travel or wall-fixing requirements before booking. Home Tech Solutions & Services assembles furniture from IKEA, JYSK, Wayfair and other flat-pack suppliers across County Mayo.
 
 Actions: Request a Quote → /quote?category=furniture; WhatsApp → https://wa.me/353833498496; Call → tel:+353833498496.
 
@@ -72,6 +72,12 @@ Send product links, quantities and your location. Mention whether you need assem
 3. **Agree a suitable appointment.** Sending a request is not a confirmed quotation or booking. Availability and the visit details are confirmed with you.
 
 ### Completed work
+
+**Sideboard & Drawer Unit Assembly – Swinford, Co. Mayo**
+
+One white sideboard with three drawers and two doors assembled in the Swinford area.
+
+Photograph: assets/projects/sideboard-assembly-swinford/swinford-white-sideboard-completed-560.webp. Alt text: Completed white sideboard with three drawers, two doors and a wood-effect top in the Swinford area. Project link: /#project-sideboard-assembly-swinford.
 
 **Complete Furniture Assembly – Two Residential Properties in Westport**
 

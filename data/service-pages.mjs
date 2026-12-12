@@ -2,10 +2,10 @@
 export const SERVICE_PAGES = [
  {
   slug:'furniture-assembly', category:'furniture', name:'Furniture Assembly',
-  title:'Furniture Assembly in Mayo | Home Tech Solutions & Services',
-  description:'Flat-pack furniture assembly in County Mayo: wardrobes, beds, desks and tables from IKEA, JYSK and Wayfair. View labour prices and request a quote.',
-  h1:'Furniture assembly in County Mayo',
-  intro:'From a single flat-pack desk to furniture for a whole property, we help turn boxed furniture into a usable room. Home Tech Solutions & Services assembles furniture from IKEA, JYSK, Wayfair and other flat-pack suppliers across County Mayo.',
+  title:'Flat-Pack Furniture Assembly in County Mayo | Home Tech',
+  description:'Get a quote for IKEA, JYSK or Wayfair furniture assembly in Mayo. Check labour prices for beds, wardrobes and drawers, then send your product link and town.',
+  h1:'Flat-Pack Furniture Assembly in County Mayo',
+  intro:'Have a wardrobe, bed or chest of drawers ready to assemble? Send the product link or a photo, the number of items and your town. We’ll use those details to estimate the labour and confirm any travel or wall-fixing requirements before booking. Home Tech Solutions & Services assembles furniture from IKEA, JYSK, Wayfair and other flat-pack suppliers across County Mayo.',
   quickTitle:'Send the furniture details',
   checklist:['Product links or model names and quantities','Your location and whether the furniture is already on site','Any wall-fixing, fitting or access requirements'],
   hero:{project:'westport-furniture-assembly',image:0},
@@ -18,6 +18,7 @@ export const SERVICE_PAGES = [
   prices:[{id:'furniture-small'},{id:'furniture-desk'},{id:'furniture-drawers'},{id:'furniture-bed'},{id:'furniture-wardrobe'},{id:'furniture-complex'}],
   quotePreparation:'Send product links, quantities and your location. Mention whether you need assembly only or wall fixing and installation as well.',
   projects:[
+   {id:'sideboard-assembly-swinford',image:0,text:'One white sideboard with three drawers and two doors assembled in the Swinford area.'},
    {id:'westport-furniture-assembly',image:0,text:'Fourteen JYSK furniture items assembled and positioned across two residential properties in Westport for long-term rental. The work included wardrobes, dining tables and chairs, TV units and coffee tables, with additional adjustments to an existing wardrobe.'},
    {id:'wayfair-console-table',image:0,text:'A customer-supplied 160 cm wooden console table assembled, checked and positioned in a hallway in County Mayo.'}
   ],

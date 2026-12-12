@@ -13,7 +13,7 @@ Public content pages support HTTP content negotiation: request Accept: text/mark
 ## Services
 
 - [All services](https://hometechmayo.ie/services): Full service overview and links to the approved catalogue.
-- [Furniture Assembly](https://hometechmayo.ie/services/furniture-assembly): Flat-pack furniture assembly in County Mayo: wardrobes, beds, desks and tables from IKEA, JYSK and Wayfair. View labour prices and request a quote.
+- [Furniture Assembly](https://hometechmayo.ie/services/furniture-assembly): Get a quote for IKEA, JYSK or Wayfair furniture assembly in Mayo. Check labour prices for beds, wardrobes and drawers, then send your product link and town.
 - [Handyman Services](https://hometechmayo.ie/services/handyman): Practical handyman help in County Mayo for shelving, curtain poles, fittings and minor repairs. Clear hourly and day rates, materials and travel explained.
 - [TV Mounting](https://hometechmayo.ie/services/tv-mounting): TV wall mounting across County Mayo. Check prices by TV size, bracket requirements and cable options, then request a quote for your wall and equipment.
 - [Wi-Fi & Home Networking](https://hometechmayo.ie/services/wifi-home-networking): Help with Wi-Fi, routers, mesh systems, connected devices and network printers in County Mayo. Clear setup prices and troubleshooting options.
