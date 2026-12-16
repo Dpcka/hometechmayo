@@ -1,3 +1,4 @@
+import { ELPHIN_PROJECT } from '../data/elphin-project.mjs';
 // Source of truth for project cards. Run node scripts/render-projects.mjs after edits.
 import { MIRROR_PROJECT } from '../data/mirror-project.mjs';
 import { SWINFORD_PROJECT } from '../data/swinford-project.mjs';
@@ -212,6 +213,7 @@ export const PROJECTS = [
   },
   MIRROR_PROJECT,
   SWINFORD_PROJECT,
+  ELPHIN_PROJECT,
 ];
 export const projectById = (id) =>
   PROJECTS.find((project) => project.id === id);

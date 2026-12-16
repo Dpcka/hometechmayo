@@ -325,6 +325,14 @@ Include the TV model and size, a wall photo, bracket details, the intended heigh
 2. **Review the scope and estimate.** We confirm the work, materials, travel and any options or custom-quote items before a booking is agreed.
 3. **Agree a suitable appointment.** Sending a request is not a confirmed quotation or booking. Availability and the visit details are confirmed with you.
 
+### Completed work
+
+**TV Wall Mounting — Elphin, Co. Roscommon**
+
+A 50-inch NordMende TV wall-mounted in Elphin, County Roscommon, with the existing shelf moved to the adjoining wall.
+
+Photograph: assets/projects/tv-wall-mounting-elphin/finished-nordmende-tv-720.webp. Alt text: Wall-mounted 50-inch NordMende TV above a bookcase in the furnished Elphin room. Project link: /#project-tv-wall-mounting-elphin.
+
 ### Local help across County Mayo
 
 We serve County Mayo, including Castlebar, Ballina, Westport and Foxford. Tell us your town or Eircode so access and travel can be confirmed. Travel is charged once per visit, not once per service. Other areas require a custom travel quote.

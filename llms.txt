@@ -33,6 +33,7 @@ Public content pages support HTTP content negotiation: request Accept: text/mark
 - [Complete Furniture Assembly – Two Residential Properties in Westport](https://hometechmayo.ie/#project-westport-furniture-assembly): Complete furniture assembly across two residential properties in Westport, Co. Mayo, prepared for long-term rental.
 - [Large Ornate Mirror Installation Above Staircase](https://hometechmayo.ie/projects/large-mirror-installation-staircase-castlebar): Installation of a large 190 × 140 cm ornate gold-framed mirror above a residential staircase in Castlebar, Co. Mayo.
 - [Sideboard & Drawer Unit Assembly – Swinford, Co. Mayo](https://hometechmayo.ie/projects/sideboard-assembly-swinford): Assembly of a white sideboard with three drawers, two doors and a decorative wood-effect top in the Swinford area, Co. Mayo.
+- [TV Wall Mounting — Elphin, Co. Roscommon](https://hometechmayo.ie/projects/tv-wall-mounting-elphin): Wall mounting of a 50-inch NordMende TV in Elphin, County Roscommon, using a low-profile fixed TTAP TTD404F bracket.
 
 ## Reviews and frequently asked questions
 

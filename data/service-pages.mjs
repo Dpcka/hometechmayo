@@ -73,7 +73,7 @@ export const SERVICE_PAGES = [
   pricingIntro:'Standard starting labour prices depend on TV size. Bracket costs, special wall requirements and all-inclusive work require confirmation.',
   prices:[{id:'tv-mount',options:{size:'small'},label:'Standard mounting — up to 55 inches'},{id:'tv-mount',options:{size:'medium'},label:'Standard mounting — 56–65 inches'},{id:'tv-mount',options:{size:'large'},label:'Standard mounting — 66–75 inches'},{id:'tv-mount',options:{size:'oversize'},label:'TV over 75 inches'},{id:'tv-mount',options:{installation:'inclusive'},label:'All-inclusive installation'},{id:'tv-mount',addon:'cables',value:'yes',label:'Cable management / trunking add-on'}],
   quotePreparation:'Include the TV model and size, a wall photo, bracket details, the intended height and any devices or cable-management requirements.',
-  projects:[],
+  projects:[{id:'tv-wall-mounting-elphin',image:0,text:'A 50-inch NordMende TV wall-mounted in Elphin, County Roscommon, with the existing shelf moved to the adjoining wall.'}],
   faqs:[
    ['Do I need to buy a bracket first?','You can supply a suitable bracket or ask us to supply one. Send the TV and bracket details before booking; bracket suitability must be checked, and a supplied bracket is priced separately from labour.'],
    ['Can a TV be mounted on plasterboard?','It depends on the construction, fixing points, TV and bracket. Send photos and any information about the wall. Suitability and the fixing method must be confirmed before the work is agreed.'],
